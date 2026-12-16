@@ -11,7 +11,7 @@ def seed():
     db = SessionLocal()
     fake = Faker()
     pw = hash_password("password123")  # same demo password for all users
-    counter = {"emp": 0}
+    
 
     def add_user(name, email, role, manager=None):
         u = User(name=name, email=email, password_hash=pw, role=role,
@@ -20,7 +20,7 @@ def seed():
         db.flush()
         return u
 
-    add_user("Asha Admin", "admin@demo.com", "admin")
+    add_user("Asha Admin", "admin@demo.com", "admin", "hello")
 
     for b in range(1, 3):
         bu = add_user(fake.name(), f"bu{b}@demo.com", "bu_head")
